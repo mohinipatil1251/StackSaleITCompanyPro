@@ -1,0 +1,103 @@
+:root {
+  --navy-dark: #062b88;
+  --navy: #0b1f8f;
+  --blue: #0d6efd;
+  --gold: #FFD700;
+  --bg: #f5f8ff;
+  --radius-lg: 20px;
+  --container-max: 1280px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  overflow-x: hidden; /* No horizontal scrolling on mobile — hard requirement */
+  -webkit-text-size-adjust: 100%;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container-narrow {
+  width: 92%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* Fluid typography used across pages — resizes smoothly at every width,
+   not just at fixed breakpoints (covers the 320/375/414/768/1024/1366/1920
+   test widths without needing a media query per size). */
+.page-heading {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.page-subheading {
+  font-size: clamp(15px, 2vw, 20px);
+  color: #555;
+}
+
+.section {
+  padding: clamp(30px, 5vw, 70px) 0;
+}
+
+/* Cards grid: desktop 4/row -> tablet 2/row -> mobile 1/row */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+}
+
+@media (max-width: 992px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.app-card {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: white;
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease;
+}
+
+.app-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Touch targets: every interactive element gets a comfortable minimum size */
+.btn,
+.nav-link,
+a.app-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #0b1f8f, #0058d9, #14b8ff);
+  border-radius: var(--radius-lg);
+  color: white;
+}

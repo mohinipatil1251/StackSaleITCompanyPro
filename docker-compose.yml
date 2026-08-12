@@ -1,0 +1,39 @@
+# LOCAL DEVELOPMENT ONLY — not used by Render. Spins up SQL Server in a
+# container alongside the API so you don't need SQL Server Express installed,
+# if you prefer containers over a local install. React still runs separately
+# via `npm run dev` for hot-reload.
+version: "3.9"
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: itcompanypro-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Your_strong_password123"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: itcompanypro-backend
+    depends_on:
+      - sqlserver
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      PORT: "8080"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=ITCompanyProDb;User Id=sa;Password=Your_strong_password123;TrustServerCertificate=True;"
+      Jwt__Key: "REPLACE_WITH_A_LONG_RANDOM_LOCAL_DEV_SECRET_AT_LEAST_32_CHARS"
+      Jwt__Issuer: "ITCompanyProApi"
+      Jwt__Audience: "ITCompanyProClient"
+      Admin__Email: "admin@itcompanypro.local"
+      Admin__Password: "ChangeThisPassword123!"
+    ports:
+      - "5000:8080"
+
+volumes:
+  sqlserver-data:

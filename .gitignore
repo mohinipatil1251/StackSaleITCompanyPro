@@ -1,0 +1,19 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# appsettings.Development.json contains local secrets (DB connection,
+# JWT key, admin password) — never commit it. Copy appsettings.Development.example.json instead.
+backend/ITCompanyPro.Api/appsettings.Development.json
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+backend/ITCompanyPro.Api/credentials.json
