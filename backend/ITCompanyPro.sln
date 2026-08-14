@@ -2,13 +2,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ITCompanyPro.Domain", "ITCompanyPro.Domain\ITCompanyPro.Domain.csproj", "{A1000000-0000-0000-0000-000000000001}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StackSale.Domain", "StackSale.Domain\StackSale.Domain.csproj", "{A1000000-0000-0000-0000-000000000001}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ITCompanyPro.Application", "ITCompanyPro.Application\ITCompanyPro.Application.csproj", "{A1000000-0000-0000-0000-000000000002}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StackSale.Application", "StackSale.Application\StackSale.Application.csproj", "{A1000000-0000-0000-0000-000000000002}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ITCompanyPro.Infrastructure", "ITCompanyPro.Infrastructure\ITCompanyPro.Infrastructure.csproj", "{A1000000-0000-0000-0000-000000000003}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StackSale.Infrastructure", "StackSale.Infrastructure\StackSale.Infrastructure.csproj", "{A1000000-0000-0000-0000-000000000003}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ITCompanyPro.Api", "ITCompanyPro.Api\ITCompanyPro.Api.csproj", "{A1000000-0000-0000-0000-000000000004}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StackSale.Api", "StackSale.Api\StackSale.Api.csproj", "{A1000000-0000-0000-0000-000000000004}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

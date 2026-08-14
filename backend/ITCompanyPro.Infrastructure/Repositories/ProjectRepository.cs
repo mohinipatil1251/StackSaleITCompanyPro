@@ -1,9 +1,9 @@
-using ITCompanyPro.Application.Interfaces;
-using ITCompanyPro.Domain.Entities;
-using ITCompanyPro.Infrastructure.Data;
+using StackSale.Application.Interfaces;
+using StackSale.Domain.Entities;
+using StackSale.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
-namespace ITCompanyPro.Infrastructure.Repositories;
+namespace StackSale.Infrastructure.Repositories;
 
 public class ProjectRepository : IProjectRepository
 {

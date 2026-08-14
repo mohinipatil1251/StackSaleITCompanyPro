@@ -6,7 +6,7 @@ obj/
 
 # appsettings.Development.json contains local secrets (DB connection,
 # JWT key, admin password) — never commit it. Copy appsettings.Development.example.json instead.
-backend/ITCompanyPro.Api/appsettings.Development.json
+backend/StackSale.Api/appsettings.Development.json
 
 # Node / React
 frontend/node_modules/
@@ -16,4 +16,4 @@ frontend/.env.local
 # OS
 .DS_Store
 Thumbs.db
-backend/ITCompanyPro.Api/credentials.json
+backend/StackSale.Api/credentials.json

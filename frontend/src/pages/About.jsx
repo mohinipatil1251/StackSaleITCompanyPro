@@ -2,9 +2,9 @@ function About() {
   return (
     <section className="section">
       <div className="container-narrow">
-        <h1 className="page-heading">About ITCompanyPro</h1>
+        <h1 className="page-heading">About StackSale</h1>
         <p className="page-subheading mt-3" style={{ maxWidth: '800px' }}>
-          ITCompanyPro is a modern software company delivering clean, scalable, production-ready
+          StackSale is a modern software company delivering clean, scalable, production-ready
           solutions for startups and enterprises. We follow Clean Architecture, Repository Pattern,
           and industry best practices in every project we build.
         </p>

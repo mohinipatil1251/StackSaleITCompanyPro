@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace ITCompanyPro.Application.DTOs.Auth;
+namespace StackSale.Application.DTOs.Auth;
 
 public class LoginDto
 {

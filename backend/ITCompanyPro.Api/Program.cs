@@ -1,9 +1,9 @@
 using System.Text;
-using ITCompanyPro.Application.Interfaces;
-using ITCompanyPro.Application.Services;
-using ITCompanyPro.Infrastructure.Data;
-using ITCompanyPro.Infrastructure.Repositories;
-using ITCompanyPro.Infrastructure.Security;
+using StackSale.Application.Interfaces;
+using StackSale.Application.Services;
+using StackSale.Infrastructure.Data;
+using StackSale.Infrastructure.Repositories;
+using StackSale.Infrastructure.Security;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;

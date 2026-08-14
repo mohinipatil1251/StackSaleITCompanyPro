@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 
 function Contact() {
@@ -10,6 +11,7 @@ function Contact() {
     });
 
     const [status, setStatus] = useState('');
+    const [isSending, setIsSending] = useState(false);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -20,33 +22,62 @@ function Contact() {
         }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const adminEmail = 'YOUR_ADMIN_EMAIL@gmail.com';
+        setIsSending(true);
+        setStatus('');
 
-        const emailSubject = encodeURIComponent(
-            formData.subject || `New Contact Message from ${formData.name}`
-        );
+        try {
+            const response = await fetch(
+                'https://formsubmit.co/ajax/mp756225@gmail.com',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: formData.name,
+                        email: formData.email,
+                        phone: formData.phone,
+                        subject: formData.subject,
+                        message: formData.message,
 
-        const emailBody = encodeURIComponent(
-            `New Contact Form Message
+                        _subject: `New Contact Enquiry - ${ formData.name } `,
+                        _template: 'table',
+                    }),
+                }
+            );
 
-Name: ${formData.name}
-Email: ${formData.email}
-Phone: ${formData.phone}
-Subject: ${formData.subject}
+            const data = await response.json();
 
-Message:
-${formData.message}`
-        );
+            if (response.ok && data.success) {
+                setStatus(
+                    'Thank you! Your message has been sent successfully. We will contact you soon.'
+                );
 
-        window.location.href =
-            `mailto:${adminEmail}?subject=${emailSubject}&body=${emailBody}`;
+                setFormData({
+                    name: '',
+                    email: '',
+                    phone: '',
+                    subject: '',
+                    message: '',
+                });
+            } else {
+                setStatus(
+                    'Unable to send your message. Please try again later.'
+                );
+            }
+        } catch (error) {
+            console.error('Contact form error:', error);
 
-        setStatus(
-            'Your email application has been opened with the message details.'
-        );
+            setStatus(
+                'Something went wrong. Please try again later.'
+            );
+        } finally {
+            setIsSending(false);
+        }
     };
 
     return (
@@ -79,16 +110,19 @@ ${formData.message}`
                             </h2>
 
                             <div className="mb-4">
+
                                 <h3 className="h6 fw-bold">
                                     📧 Email
                                 </h3>
 
                                 <p className="text-muted mb-0">
-                                    YOUR_ADMIN_EMAIL@gmail.com
+                                    mp756225@gmail.com
                                 </p>
+
                             </div>
 
                             <div className="mb-4">
+
                                 <h3 className="h6 fw-bold">
                                     📱 Phone
                                 </h3>
@@ -96,9 +130,11 @@ ${formData.message}`
                                 <p className="text-muted mb-0">
                                     +91 XXXXX XXXXX
                                 </p>
+
                             </div>
 
                             <div>
+
                                 <h3 className="h6 fw-bold">
                                     📍 Location
                                 </h3>
@@ -106,11 +142,13 @@ ${formData.message}`
                                 <p className="text-muted mb-0">
                                     India
                                 </p>
+
                             </div>
 
                         </div>
 
                     </div>
+
 
                     {/* CONTACT FORM */}
                     <div className="col-12 col-lg-7">
@@ -146,6 +184,7 @@ ${formData.message}`
 
                                 </div>
 
+
                                 {/* EMAIL */}
                                 <div className="mb-3">
 
@@ -169,6 +208,7 @@ ${formData.message}`
 
                                 </div>
 
+
                                 {/* PHONE */}
                                 <div className="mb-3">
 
@@ -190,6 +230,7 @@ ${formData.message}`
                                     />
 
                                 </div>
+
 
                                 {/* SUBJECT */}
                                 <div className="mb-3">
@@ -214,6 +255,7 @@ ${formData.message}`
 
                                 </div>
 
+
                                 {/* MESSAGE */}
                                 <div className="mb-3">
 
@@ -237,18 +279,24 @@ ${formData.message}`
 
                                 </div>
 
+
                                 {/* SUBMIT */}
                                 <button
                                     type="submit"
                                     className="btn btn-primary btn-lg w-100"
+                                    disabled={isSending}
                                 >
-                                    Send Message
+                                    {isSending
+                                        ? 'Sending...'
+                                        : 'Send Message'}
                                 </button>
 
                             </form>
 
+
+                            {/* STATUS */}
                             {status && (
-                                <div className="alert alert-success mt-3 mb-0">
+                                <div className="alert alert-info mt-3 mb-0">
                                     {status}
                                 </div>
                             )}
@@ -265,3 +313,4 @@ ${formData.message}`
 }
 
 export default Contact;
+

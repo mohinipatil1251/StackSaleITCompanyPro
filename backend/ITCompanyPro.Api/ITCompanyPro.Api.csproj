@@ -4,7 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <UserSecretsId>itcompanypro-secrets</UserSecretsId>
+    <UserSecretsId>StackSale-secrets</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -13,8 +13,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ITCompanyPro.Application\ITCompanyPro.Application.csproj" />
-    <ProjectReference Include="..\ITCompanyPro.Infrastructure\ITCompanyPro.Infrastructure.csproj" />
+    <ProjectReference Include="..\StackSale.Application\StackSale.Application.csproj" />
+    <ProjectReference Include="..\StackSale.Infrastructure\StackSale.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

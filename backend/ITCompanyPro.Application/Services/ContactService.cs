@@ -2,11 +2,11 @@ using Google.Apis.Auth.OAuth2;
 using Google.Apis.Gmail.v1;
 using Google.Apis.Gmail.v1.Data;
 using Google.Apis.Services;
-using ITCompanyPro.Application.DTOs;
+using StackSale.Application.DTOs;
 using Microsoft.Extensions.Configuration;
 using MimeKit;
 
-namespace ITCompanyPro.Application.Services;
+namespace StackSale.Application.Services;
 
 public class ContactService
 {

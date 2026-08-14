@@ -1,9 +1,9 @@
-using ITCompanyPro.Application.Interfaces;
-using ITCompanyPro.Domain.Entities;
+using StackSale.Application.Interfaces;
+using StackSale.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
-namespace ITCompanyPro.Infrastructure.Data;
+namespace StackSale.Infrastructure.Data;
 
 // Runs once at startup (see Program.cs). Creates a default Admin user
 // ONLY if none exists yet, using credentials from configuration

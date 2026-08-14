@@ -1,6 +1,6 @@
-using ITCompanyPro.Application.DTOs.Auth;
+using StackSale.Application.DTOs.Auth;
 
-namespace ITCompanyPro.Application.Interfaces;
+namespace StackSale.Application.Interfaces;
 
 public interface IAuthService
 {

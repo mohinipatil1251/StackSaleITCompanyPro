@@ -1,4 +1,4 @@
-namespace ITCompanyPro.Domain.Entities;
+namespace StackSale.Domain.Entities;
 
 public class ServiceItem
 {

@@ -1,4 +1,4 @@
-# ITCompanyPro
+# StackSale
 
 A production-ready IT company website: React frontend + ASP.NET Core 8 Web API backend
 (Repository Pattern + Service Layer + Clean Architecture) + SQL Server database + Docker
@@ -21,10 +21,10 @@ ASP.NET Core Web API
 ```
 
 Layers:
-- **ITCompanyPro.Domain** — entities only, no dependencies
-- **ITCompanyPro.Application** — DTOs, interfaces, business logic services
-- **ITCompanyPro.Infrastructure** — EF Core DbContext, repositories, JWT/password hashing
-- **ITCompanyPro.Api** — controllers, Program.cs, configuration only
+- **StackSale.Domain** — entities only, no dependencies
+- **StackSale.Application** — DTOs, interfaces, business logic services
+- **StackSale.Infrastructure** — EF Core DbContext, repositories, JWT/password hashing
+- **StackSale.Api** — controllers, Program.cs, configuration only
 
 ---
 
@@ -41,7 +41,7 @@ Layers:
 Copy the example settings file and fill in your own local values:
 
 ```bash
-cd backend/ITCompanyPro.Api
+cd backend/StackSale.Api
 cp appsettings.Development.example.json appsettings.Development.json
 ```
 
@@ -50,7 +50,7 @@ Open `appsettings.Development.json` and set:
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=ITCompanyProDb;Trusted_Connection=True;TrustServerCertificate=True;"
+    "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=StackSaleDb;Trusted_Connection=True;TrustServerCertificate=True;"
   },
   "Jwt": {
     "Key": "<any long random string, 32+ characters>"
@@ -75,8 +75,8 @@ needs `Server=localhost,1433;...;User Id=sa;Password=Your_strong_password123;` i
 ```bash
 cd backend
 dotnet tool install --global dotnet-ef   # first time only
-dotnet ef migrations add InitialCreate --project ITCompanyPro.Infrastructure --startup-project ITCompanyPro.Api
-dotnet ef database update --project ITCompanyPro.Infrastructure --startup-project ITCompanyPro.Api
+dotnet ef migrations add InitialCreate --project StackSale.Infrastructure --startup-project StackSale.Api
+dotnet ef database update --project StackSale.Infrastructure --startup-project StackSale.Api
 ```
 
 This creates the database and all tables (Users, Roles, ServiceItems, PortfolioProjects,
@@ -85,7 +85,7 @@ JobPostings, JobApplications, ContactMessages) from the entity definitions.
 ### Step 3 — Run the backend
 
 ```bash
-cd backend/ITCompanyPro.Api
+cd backend/StackSale.Api
 dotnet run
 ```
 
@@ -156,10 +156,10 @@ git push -u origin master
 
 | Key | Value |
 |---|---|
-| `ConnectionStrings__DefaultConnection` | `Server=<your-sql-host>;Database=ITCompanyProDb;User Id=<user>;Password=<password>;TrustServerCertificate=True;Encrypt=True;` |
+| `ConnectionStrings__DefaultConnection` | `Server=<your-sql-host>;Database=StackSaleDb;User Id=<user>;Password=<password>;TrustServerCertificate=True;Encrypt=True;` |
 | `Jwt__Key` | a long random production secret (different from your local one) |
-| `Jwt__Issuer` | `ITCompanyProApi` |
-| `Jwt__Audience` | `ITCompanyProClient` |
+| `Jwt__Issuer` | `StackSaleApi` |
+| `Jwt__Audience` | `StackSaleClient` |
 | `Admin__Email` | your production admin email |
 | `Admin__Password` | your production admin password |
 | `ASPNETCORE_ENVIRONMENT` | `Production` |
@@ -181,12 +181,12 @@ Render service to manage — no separate frontend hosting, no CORS complexity.
 ## 4. Project Structure
 
 ```
-ITCompanyPro/
+StackSale/
 ├── backend/
-│   ├── ITCompanyPro.Domain/            entities
-│   ├── ITCompanyPro.Application/       DTOs, interfaces, services
-│   ├── ITCompanyPro.Infrastructure/    EF Core, repositories, JWT/password hashing
-│   └── ITCompanyPro.Api/               controllers, Program.cs, appsettings
+│   ├── StackSale.Domain/            entities
+│   ├── StackSale.Application/       DTOs, interfaces, services
+│   ├── StackSale.Infrastructure/    EF Core, repositories, JWT/password hashing
+│   └── StackSale.Api/               controllers, Program.cs, appsettings
 ├── frontend/                           React app (Vite + Bootstrap 5)
 ├── Dockerfile                          multi-stage: builds React + .NET into one image
 ├── docker-compose.yml                  local dev only (optional SQL Server container)

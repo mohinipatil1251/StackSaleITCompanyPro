@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace ITCompanyPro.Application.DTOs;
+namespace StackSale.Application.DTOs;
 
 public class ContactMessageDto
 {

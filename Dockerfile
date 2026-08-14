@@ -10,14 +10,14 @@ RUN npm run build
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS backend-build
 WORKDIR /src
 
-COPY backend/ITCompanyPro.Domain/ITCompanyPro.Domain.csproj ITCompanyPro.Domain/
-COPY backend/ITCompanyPro.Application/ITCompanyPro.Application.csproj ITCompanyPro.Application/
-COPY backend/ITCompanyPro.Infrastructure/ITCompanyPro.Infrastructure.csproj ITCompanyPro.Infrastructure/
-COPY backend/ITCompanyPro.Api/ITCompanyPro.Api.csproj ITCompanyPro.Api/
-RUN dotnet restore ITCompanyPro.Api/ITCompanyPro.Api.csproj
+COPY backend/StackSale.Domain/StackSale.Domain.csproj StackSale.Domain/
+COPY backend/StackSale.Application/StackSale.Application.csproj StackSale.Application/
+COPY backend/StackSale.Infrastructure/StackSale.Infrastructure.csproj StackSale.Infrastructure/
+COPY backend/StackSale.Api/StackSale.Api.csproj StackSale.Api/
+RUN dotnet restore StackSale.Api/StackSale.Api.csproj
 
 COPY backend/ .
-RUN dotnet publish ITCompanyPro.Api/ITCompanyPro.Api.csproj -c Release -o /app/publish --no-restore
+RUN dotnet publish StackSale.Api/StackSale.Api.csproj -c Release -o /app/publish --no-restore
 
 # ===== Stage 3: Final runtime image =====
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
@@ -35,4 +35,4 @@ COPY --from=frontend-build /frontend/dist ./wwwroot
 # this EXPOSE is documentation only and does not fix the port.
 EXPOSE 8080
 
-ENTRYPOINT ["dotnet", "ITCompanyPro.Api.dll"]
+ENTRYPOINT ["dotnet", "StackSale.Api.dll"]

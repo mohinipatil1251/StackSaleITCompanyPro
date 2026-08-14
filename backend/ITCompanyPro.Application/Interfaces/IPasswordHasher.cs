@@ -1,4 +1,4 @@
-namespace ITCompanyPro.Application.Interfaces;
+namespace StackSale.Application.Interfaces;
 
 public interface IPasswordHasher
 {

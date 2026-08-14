@@ -17,8 +17,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ITCompanyPro.Application\ITCompanyPro.Application.csproj" />
-    <ProjectReference Include="..\ITCompanyPro.Domain\ITCompanyPro.Domain.csproj" />
+    <ProjectReference Include="..\StackSale.Application\StackSale.Application.csproj" />
+    <ProjectReference Include="..\StackSale.Domain\StackSale.Domain.csproj" />
   </ItemGroup>
 
 </Project>

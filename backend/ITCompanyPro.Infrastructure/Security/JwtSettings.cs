@@ -1,4 +1,4 @@
-namespace ITCompanyPro.Infrastructure.Security;
+namespace StackSale.Infrastructure.Security;
 
 // Bound from configuration section "Jwt". Values come from
 // appsettings.Development.json locally, or environment variables

@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom';
 
 function Home() {
@@ -79,7 +80,6 @@ function Home() {
                                 </span>
                             </h1>
 
-
                             <p
                                 className="mt-3 mb-4"
                                 style={{
@@ -89,7 +89,6 @@ function Home() {
                                 We deliver modern web, mobile, cloud and AI
                                 solutions for startups and enterprises.
                             </p>
-
 
                             {/* BUTTONS */}
                             <div
@@ -131,6 +130,114 @@ function Home() {
                                         '0 8px 25px rgba(0,0,0,0.20)',
                                 }}
                             />
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+
+            {/* ==================== WHO WE ARE SECTION ==================== */}
+            <section className="section py-3">
+                <div className="container-narrow">
+
+                    <div
+                        className="card border-0 shadow-lg"
+                        style={{
+                            borderRadius: '24px',
+                            backgroundColor: '#ffffff',
+                        }}
+                    >
+
+                        {/* ==================== CONTENT ==================== */}
+                        <div className="p-4 p-md-4">
+
+                            <div className="text-center">
+
+                                <span
+                                    className="badge bg-primary px-3 py-2 mb-3"
+                                    style={{
+                                        borderRadius: '20px',
+                                        letterSpacing: '1px',
+                                    }}
+                                >
+                                    WHO WE ARE
+                                </span>
+
+
+                                <h2
+                                    className="fw-bold mb-2"
+                                    style={{
+                                        color: '#0b1f8f',
+                                        fontSize:
+                                            'clamp(28px, 4vw, 42px)',
+                                        lineHeight: '1.2',
+                                    }}
+                                >
+                                    We Build Digital
+                                    <br />
+                                    <span style={{ color: '#0d6efd' }}>
+                                        Solutions That Matter
+                                    </span>
+                                </h2>
+
+
+                                {/* Yellow underline */}
+                                <div
+                                    style={{
+                                        width: '70px',
+                                        height: '4px',
+                                        backgroundColor: '#ffc107',
+                                        borderRadius: '10px',
+                                        margin: '0 auto 15px auto',
+                                    }}
+                                />
+
+                            </div>
+
+
+                            <p
+                                className="text-muted text-center mb-2"
+                                style={{
+                                    fontSize: '16px',
+                                    lineHeight: '1.6',
+                                }}
+                            >
+                                StackSale is a technology company focused on
+                                building modern, reliable and scalable digital
+                                solutions for businesses and startups.
+                            </p>
+
+
+                            <p
+                                className="text-muted text-center mb-3"
+                                style={{
+                                    fontSize: '15px',
+                                    lineHeight: '1.6',
+                                }}
+                            >
+                                From web and mobile applications to cloud and
+                                AI solutions, we combine technology, creativity
+                                and business understanding to turn ideas into
+                                powerful digital experiences.
+                            </p>
+
+
+                            <div className="text-center">
+
+                                <Link
+                                    to="/about"
+                                    className="btn btn-primary px-4 py-2 fw-bold"
+                                    style={{
+                                        borderRadius: '10px',
+                                    }}
+                                >
+                                    Learn More →
+                                </Link>
+
+                            </div>
 
                         </div>
 
@@ -330,3 +437,4 @@ function Home() {
 }
 
 export default Home;
+

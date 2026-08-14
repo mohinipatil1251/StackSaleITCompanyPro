@@ -1,6 +1,6 @@
-using ITCompanyPro.Domain.Entities;
+using StackSale.Domain.Entities;
 
-namespace ITCompanyPro.Application.Interfaces;
+namespace StackSale.Application.Interfaces;
 
 public interface IUserRepository
 {

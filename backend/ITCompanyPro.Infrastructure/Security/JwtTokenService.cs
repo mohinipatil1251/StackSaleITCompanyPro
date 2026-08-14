@@ -1,12 +1,12 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using ITCompanyPro.Application.Interfaces;
-using ITCompanyPro.Domain.Entities;
+using StackSale.Application.Interfaces;
+using StackSale.Domain.Entities;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
-namespace ITCompanyPro.Infrastructure.Security;
+namespace StackSale.Infrastructure.Security;
 
 public class JwtTokenService : ITokenService
 {

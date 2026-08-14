@@ -1,6 +1,6 @@
-using ITCompanyPro.Application.Interfaces;
+using StackSale.Application.Interfaces;
 
-namespace ITCompanyPro.Infrastructure.Security;
+namespace StackSale.Infrastructure.Security;
 
 // Wraps BCrypt.Net-Next. Passwords are NEVER stored as plain text —
 // only this generated hash is persisted to the database.

@@ -1,9 +1,9 @@
-using ITCompanyPro.Application.DTOs;
-using ITCompanyPro.Application.Services;
+using StackSale.Application.DTOs;
+using StackSale.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace ITCompanyPro.Api.Controllers;
+namespace StackSale.Api.Controllers;
 
 [ApiController]
 [Route("api/jobs")]

@@ -1,8 +1,8 @@
-using ITCompanyPro.Application.DTOs.Auth;
-using ITCompanyPro.Application.Interfaces;
+using StackSale.Application.DTOs.Auth;
+using StackSale.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
-namespace ITCompanyPro.Api.Controllers;
+namespace StackSale.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

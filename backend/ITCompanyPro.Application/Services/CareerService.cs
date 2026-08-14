@@ -1,8 +1,8 @@
-using ITCompanyPro.Application.DTOs;
-using ITCompanyPro.Application.Interfaces;
-using ITCompanyPro.Domain.Entities;
+using StackSale.Application.DTOs;
+using StackSale.Application.Interfaces;
+using StackSale.Domain.Entities;
 
-namespace ITCompanyPro.Application.Services;
+namespace StackSale.Application.Services;
 
 public class CareerService
 {

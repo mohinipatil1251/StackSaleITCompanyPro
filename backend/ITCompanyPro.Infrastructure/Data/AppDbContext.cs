@@ -1,7 +1,7 @@
-using ITCompanyPro.Domain.Entities;
+using StackSale.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace ITCompanyPro.Infrastructure.Data;
+namespace StackSale.Infrastructure.Data;
 
 public class AppDbContext : DbContext
 {
